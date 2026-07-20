@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bhkogdib5flos"]
+
+[ext_resource type="Texture2D" uid="uid://bbmdxfhs1qlgc" path="res://Textures/wall.png" id="1_06sa4"]
+[ext_resource type="Script" uid="uid://bpef60aehlnl1" path="res://Battle/BattleCamera/battle_camera.gd" id="1_oyio6"]
+[ext_resource type="PackedScene" uid="uid://cke82kluv5wwh" path="res://Battle/battleground.tscn" id="2_8w3xk"]
+[ext_resource type="Texture2D" uid="uid://j5wvts4fsycu" path="res://Textures/mirror_glass.png" id="2_21wey"]
+[ext_resource type="Texture2D" uid="uid://b4h7guodcmkat" path="res://Textures/mirror_frame.png" id="3_8w3xk"]
+[ext_resource type="PackedScene" uid="uid://b88no17wkbl1d" path="res://Battle/enemy_base.tscn" id="3_q8n6m"]
+[ext_resource type="Texture2D" uid="uid://m8l6cvp5fm0j" path="res://Textures/desk.png" id="4_q8n6m"]
+[ext_resource type="PackedScene" uid="uid://dhy34n1xsbify" path="res://Battle/player_base.tscn" id="5_21wey"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06sa4"]
+size = Vector2(50, 10000)
+
+[node name="BattleScreen" type="Node" unique_id=950769756]
+
+[node name="BattleCamera" type="Camera2D" parent="." unique_id=2088722726]
+position = Vector2(160, 90)
+script = ExtResource("1_oyio6")
+cam_speed = 100
+
+[node name="Battlefield" type="Node2D" parent="." unique_id=491310732]
+
+[node name="Entities" type="Node2D" parent="Battlefield" unique_id=828362194]
+
+[node name="Walls" type="Node2D" parent="Battlefield" unique_id=1645460212]
+
+[node name="LeftWall" type="StaticBody2D" parent="Battlefield/Walls" unique_id=1098067610]
+position = Vector2(55, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Battlefield/Walls/LeftWall" unique_id=420535604]
+shape = SubResource("RectangleShape2D_06sa4")
+debug_color = Color(0.33333334, 0.33333334, 0.33333334, 0.39215687)
+
+[node name="RightWall" type="StaticBody2D" parent="Battlefield/Walls" unique_id=777734639]
+position = Vector2(265, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Battlefield/Walls/RightWall" unique_id=1458680216]
+shape = SubResource("RectangleShape2D_06sa4")
+debug_color = Color(0.33333334, 0.33333334, 0.33333334, 0.39215687)
+
+[node name="BattleAnchor" type="Node2D" parent="Battlefield" unique_id=1251601978]
+position = Vector2(160, 116)
+
+[node name="PlayerBaseRemote" type="RemoteTransform2D" parent="Battlefield/BattleAnchor" unique_id=589361218]
+remote_path = NodePath("../../PlayerBase")
+update_rotation = false
+update_scale = false
+
+[node name="PlayerBase" parent="Battlefield" unique_id=749717626 instance=ExtResource("5_21wey")]
+position = Vector2(160, 116)
+
+[node name="BattlegroundRemote" type="RemoteTransform2D" parent="Battlefield/PlayerBase" unique_id=30937004]
+remote_path = NodePath("../../Battleground")
+update_rotation = false
+update_scale = false
+
+[node name="Battleground" parent="Battlefield" unique_id=1448424231 instance=ExtResource("2_8w3xk")]
+position = Vector2(160, 116)
+
+[node name="EnemyBaseRemote" type="RemoteTransform2D" parent="Battlefield/Battleground" unique_id=1526521801]
+position = Vector2(0, -160)
+remote_path = NodePath("../../EnemyBase")
+update_rotation = false
+update_scale = false
+
+[node name="EnemyBase" parent="Battlefield" unique_id=1024166574 instance=ExtResource("3_q8n6m")]
+position = Vector2(160, -44)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1365358028]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1166009598]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=215107580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="LWall" type="TextureRect" parent="CanvasLayer/UI/HBoxContainer" unique_id=1986510050]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+texture = ExtResource("1_06sa4")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="CentralArea" type="Control" parent="CanvasLayer/UI/HBoxContainer" unique_id=1201084713]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/HBoxContainer/CentralArea" unique_id=1138856688]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Mirror" type="Control" parent="CanvasLayer/UI/HBoxContainer/CentralArea/VBoxContainer" unique_id=1838559762]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MirrorGlass" type="TextureRect" parent="CanvasLayer/UI/HBoxContainer/CentralArea/VBoxContainer/Mirror" unique_id=1522503073]
+self_modulate = Color(1, 1, 1, 0.54901963)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_21wey")
+
+[node name="MirrorBGColor" type="ColorRect" parent="CanvasLayer/UI/HBoxContainer/CentralArea/VBoxContainer/Mirror/MirrorGlass" unique_id=304385964]
+self_modulate = Color(1, 1, 1, 0.47058824)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.81960785, 1, 1)
+
+[node name="MirrorFrame" type="TextureRect" parent="CanvasLayer/UI/HBoxContainer/CentralArea/VBoxContainer/Mirror" unique_id=391459007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_8w3xk")
+
+[node name="Desk" type="TextureRect" parent="CanvasLayer/UI/HBoxContainer/CentralArea/VBoxContainer" unique_id=103591738]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+texture = ExtResource("4_q8n6m")
+expand_mode = 1
+
+[node name="RWall" type="TextureRect" parent="CanvasLayer/UI/HBoxContainer" unique_id=6655657]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+texture = ExtResource("1_06sa4")
+stretch_mode = 4

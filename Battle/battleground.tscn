@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cke82kluv5wwh"]
+
+[ext_resource type="Texture2D" uid="uid://vuo1lubhhs0d" path="res://Textures/white_square_texture.png" id="1_cf28x"]
+
+[node name="Battleground" type="Node2D" unique_id=1448424231]
+
+[node name="BattlegroundSprite" type="Sprite2D" parent="." unique_id=374919713]
+self_modulate = Color(0.72156864, 0.5019608, 0.25490198, 0.7058824)
+scale = Vector2(160, 160)
+texture = ExtResource("1_cf28x")
+offset = Vector2(0, -0.5)

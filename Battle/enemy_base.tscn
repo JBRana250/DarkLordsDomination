@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b88no17wkbl1d"]
+
+[ext_resource type="Texture2D" uid="uid://vuo1lubhhs0d" path="res://Textures/white_square_texture.png" id="1_nabl8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmulg"]
+size = Vector2(160, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxljr"]
+size = Vector2(160, 10)
+
+[node name="EnemyBase" type="StaticBody2D" unique_id=1024166574]
+
+[node name="Sprites" type="Node2D" parent="." unique_id=980875701]
+
+[node name="EnemyBaseSprite" type="Sprite2D" parent="Sprites" unique_id=423858256]
+self_modulate = Color(0.78431374, 0.19607843, 0.19607843, 1)
+scale = Vector2(160, 10)
+texture = ExtResource("1_nabl8")
+offset = Vector2(0, -0.5)
+
+[node name="EnemyBaseHPSprite" type="Sprite2D" parent="Sprites" unique_id=182992584]
+self_modulate = Color(1, 0, 0, 1)
+scale = Vector2(160, 10)
+texture = ExtResource("1_nabl8")
+offset = Vector2(0, -0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=471602614]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_qmulg")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=295918151]
+position = Vector2(0, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=492412996]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_yxljr")
